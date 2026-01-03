@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3-Card Product Gallery</title>
+</head>
+<body>
+</style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-block fade-in">
+        <h1>
+          Product Gallery
+          <span class="badge">UI Showcase</span>
+        </h1>
+        <p class="subtitle">Hover to explore details. Toggle theme for light or dark mode.</p>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <div class="toggle-track">
+          <span>☀</span>
+          <span>🌙</span>
+          <div class="toggle-thumb">●</div>
+        </div>
+        <span class="toggle-label" id="toggleLabel">Light</span>
+      </button>
+    </header>
+
+    <main class="grid">
+      <!-- Card 1 -->
+      <article class="card fade-in">
+        <div class="card-header">
+          <span class="tag">
+            <span class="tag-dot"></span>
+            Bestseller
+          </span>
+          <div class="price">$39 <span>/ one-time</span></div>
+        </div>
+
+        <div>
+          <h2 class="title">Minimal Dashboard Kit</h2>
+          <p class="desc">
+            A modern dashboard UI kit with over 120 components for analytics and admin panels.
+          </p>
+        </div>
+
+        <div class="preview">
+          <div class="shape blue"></div>
+          <div class="shape.purple shape purple"></div>
+
+          <div class="preview-inner">
+            <div class="preview-lines">
+              <div class="line-row medium"></div>
+              <div class="line-row full"></div>
+              <div class="line-row full"></div>
+              <div class="line-row short"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <div class="meta">
+            <span><span class="dot"></span> 120+ screens</span>
+            <span><span class="dot"></span> Figma & Sketch</span>
+          </div>
+          <button class="btn">
+            View details
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card fade-in">
+        <div class="card-header">
+          <span class="tag">
+            <span class="tag-dot" style="background:#fbbf24;"></span>
+            New
+          </span>
+          <div class="price">$24 <span>/ license</span></div>
+        </div>
+
+        <div>
+          <h2 class="title">E‑commerce Product Cards</h2>
+          <p class="desc">
+            A pack of responsive product card templates optimized for online stores and marketplaces.
+          </p>
+        </div>
+
+        <div class="preview">
+          <div class="shape blue"></div>
+          <div class="shape.green shape green"></div>
+
+          <div class="preview-inner">
+            <div class="preview-lines">
+              <div class="line-row short"></div>
+              <div class="line-row full"></div>
+              <div class="line-row medium"></div>
+              <div class="line-row full"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <div class="meta">
+            <span><span class="dot"></span> 36 layouts</span>
+            <span><span class="dot"></span> HTML & React</span>
+          </div>
+          <button class="btn">
+            Add to cart
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card fade-in">
+        <div class="card-header">
+          <span class="tag">
+            <span class="tag-dot" style="background:#3b82f6;"></span>
+            Pro
+          </span>
+          <div class="price">$59 <span>/ bundle</span></div>
+        </div>
+
+        <div>
+          <h2 class="title">SaaS Landing Page Pack</h2>
+          <p class="desc">
+            A bundle of landing page layouts designed for startups, SaaS tools, and marketing websites.
+          </p>
+        </div>
+
+        <div class="preview">
+          <div class="shape.purple shape purple"></div>
+          <div class="shape.green shape green"></div>
+
+          <div class="preview-inner">
+            <div class="preview-lines">
+              <div class="line-row full"></div>
+              <div class="line-row medium"></div>
+              <div class="line-row full"></div>
+              <div class="line-row.short line-row short"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <div class="meta">
+            <span><span class="dot"></span> 15 pages</span>
+            <span><span class="dot"></span> Framer & Webflow</span>
+          </div>
+          <button class="btn">
+            Preview pack
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    // Theme toggle with persistence
+    const root = document.documentElement;
+    const toggle = document.getElementById("themeToggle");
+    const toggleLabel = document.getElementById("toggleLabel");
+
+    const setTheme = (mode) => {
+      if (mode === "dark") {
+        root.classList.add("dark");
+        toggleLabel.textContent = "Dark";
+      } else {
+        root.classList.remove("dark");
+        toggleLabel.textContent = "Light";
+      }
+      localStorage.setItem("theme", mode);
+    };
+
+    // Initial theme (from localStorage or OS preference)
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme) {
+      setTheme(savedTheme);
+    } else if (window.matchMedia &&
+               window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      setTheme("dark");
+    } else {
+      setTheme("light");
+    }
+
+    toggle.addEventListener("click", () => {
+      const isDark = root.classList.contains("dark");
+      setTheme(isDark ? "light" : "dark");
+    });
+
+    // Fade-in animation on load + scroll (IntersectionObserver)
+    const fadeEls = document.querySelectorAll(".fade-in");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.2,
+      }
+    );
+
+    fadeEls.forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
+
+
+    <link rel="stylesheet" href="showcasegallery.css">
